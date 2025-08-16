@@ -22,6 +22,7 @@ services:
       - ARCHON_AGENTS_PORT=${ARCHON_AGENTS_PORT:-8052}
     networks:
       - app-network
+      - supabase_default
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock  # Docker socket for MCP container control
       - ./python/src:/app/src  # Mount source code for hot reload
@@ -60,6 +61,7 @@ services:
       - ARCHON_AGENTS_PORT=${ARCHON_AGENTS_PORT:-8052}
     networks:
       - app-network
+      - supabase_default
     depends_on:
       - archon-server
       - archon-agents
@@ -91,6 +93,7 @@ services:
       - ARCHON_AGENTS_PORT=${ARCHON_AGENTS_PORT:-8052}
     networks:
       - app-network
+      - supabase_default
     healthcheck:
       test: ["CMD", "sh", "-c", "python -c \"import urllib.request; urllib.request.urlopen('http://localhost:${ARCHON_AGENTS_PORT:-8052}/health')\""]
       interval: 30s
@@ -110,6 +113,7 @@ services:
       - HOST=${HOST:-localhost}
     networks:
       - app-network
+      - supabase_default
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:5173"]
       interval: 30s
@@ -124,3 +128,7 @@ services:
 networks:
   app-network:
     driver: bridge
+  default:
+    driver: bridge
+  supabase_default:
+    external: true
